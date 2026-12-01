@@ -1,7 +1,6 @@
 ## Auto-load script class name GameManager
 extends Node
 
-
 const MAIN_MENU := "res://Scenes/main_menu.tscn"
 const BATTLEGROUND := "res://Scenes/Battleground.tscn"
 
