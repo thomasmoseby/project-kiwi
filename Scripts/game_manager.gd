@@ -1,9 +1,6 @@
 ## Auto-load script class name GameManager
 extends Node
 
-@onready var battleground := %"../Battleground"
-@onready var player := %"../Battleground/Player"
-
 const MAIN_MENU := "res://Scenes/main_menu.tscn"
 const BATTLEGROUND := "res://Scenes/Battleground.tscn"
 

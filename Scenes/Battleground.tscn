@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dmuwmhrlvdyid" path="res://Scenes/Player.tscn" id="1_8ww3j"]
 [ext_resource type="Texture2D" uid="uid://8up3t2sbmrif" path="res://Assets/Tilesets/Grass-tileset.png" id="1_akcjl"]
+[ext_resource type="PackedScene" uid="uid://ju2i8ni1vpyr" path="res://Scenes/Game_Ui.tscn" id="3_w182v"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_akcjl"]
 texture = ExtResource("1_akcjl")
@@ -125,3 +126,7 @@ tile_set = SubResource("TileSet_rh3xb")
 [node name="Player" parent="." unique_id=26889138 instance=ExtResource("1_8ww3j")]
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1659472295]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=21748588]
+
+[node name="Game_UI" parent="CanvasLayer" unique_id=242200226 instance=ExtResource("3_w182v")]
