@@ -13,7 +13,7 @@ func _process(delta: float) -> void:
 
 
 func _on_start_button_pressed() -> void:
-	pass 
+	GameManager.start_game()
 
 func _on_quit_button_pressed() -> void:
 	get_tree().quit()
