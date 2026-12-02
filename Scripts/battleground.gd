@@ -35,6 +35,8 @@ var finished: bool = false
 func _ready() -> void:
 	wave_started.connect(ui._update_wavelabel)
 	player.died.connect(_on_player_died)
+	player.health_changed.connect(ui._update_healthbar)
+	ui._update_healthbar(player.current_hp, player.current_max_hp)
 	_start_wave(1)
 
 func _process(delta: float) -> void:

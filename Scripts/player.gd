@@ -2,13 +2,19 @@ extends CharacterBody2D
 class_name Player
 
 signal died
+signal health_changed(new_health: float, max_hp: float)
 
 const BULLET = preload("res://Scenes/bullet.tscn")
 
-@export var current_hp: float = 100.0
+@export var current_max_hp: float = 100.0
+var current_hp: float
 @export var speed: float = 500.0
 @export var damage: float = 50.0
 var alive: bool = true
+
+## Player starts at full hp
+func _ready() -> void:
+	current_hp = current_max_hp
 
 func _physics_process(delta: float) -> void:
 	if alive:
@@ -38,9 +44,9 @@ func shoot() -> void:
 ## the player takes the specified number of damage
 ## emits died once when hp reaches 0
 func take_damage(amount: float) -> void:
-	if not alive:
-		return
+	if not alive: return
 	current_hp = max(0, current_hp - amount)
 	if current_hp <= 0:
 		alive = false
 		died.emit()
+	health_changed.emit(current_hp, current_max_hp)

@@ -4,6 +4,12 @@
 [ext_resource type="Texture2D" uid="uid://deswfb107m1a5" path="res://Assets/UI/Reticle.png" id="1_ru2dq"]
 [ext_resource type="Script" uid="uid://bbv403xv1i7pf" path="res://Scripts/reticle.gd" id="2_bs6ei"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eae6q"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rh3xb"]
+bg_color = Color(1, 0, 0, 1)
+
 [node name="Game_UI" type="Control" unique_id=242200226]
 layout_mode = 3
 anchors_preset = 15
@@ -35,3 +41,18 @@ offset_bottom = 58.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 42
 text = "Time Elapsed: 00:00"
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=820646795]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -304.0
+offset_top = 28.0
+offset_right = 305.0
+offset_bottom = 68.0
+grow_horizontal = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_eae6q")
+theme_override_styles/fill = SubResource("StyleBoxFlat_rh3xb")
+value = 50.0
+show_percentage = false
