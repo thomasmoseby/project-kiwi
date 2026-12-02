@@ -4,6 +4,7 @@ class_name Ui
 @onready var wave_label: Label = $WaveLabel
 @onready var time_label: Label = $TimeLabel
 @onready var health_bar: ProgressBar = $HealthBar
+@onready var reticle: Sprite2D = $Reticle
 
 
 # Called when the node enters the scene tree for the first time.
@@ -12,7 +13,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	reticle.global_position = get_global_mouse_position()
 
 func _update_wavelabel(num: int) -> void:
 	wave_label.text = "WAVE: " + str(num)

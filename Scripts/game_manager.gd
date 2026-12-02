@@ -7,6 +7,12 @@ const BATTLEGROUND := "res://Scenes/Battleground.tscn"
 
 var game_active: bool = false
 
+func _process(delta: float) -> void:
+	if game_active:
+		Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+	else:
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+
 ## Starts the game goes to the battleground scene
 ## sets the game to active
 func start_game() -> void:

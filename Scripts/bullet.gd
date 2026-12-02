@@ -5,7 +5,7 @@ var target_pos
 var damage: float = 5.0
 
 @export var speed: float = 400.0
-@export var despawn_time = 1
+@export var despawn_time = 2
 
 func _ready() -> void:
 	despawn()
