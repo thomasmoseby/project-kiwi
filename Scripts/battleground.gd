@@ -1,0 +1,99 @@
+extends Node2D
+class_name BattleGround
+
+signal wave_started(wave: int)
+signal game_finished
+
+const ENEMY = preload("res://Scenes/Enemy.tscn")
+const STOAT = preload("res://Resources/Stoat.tres")
+
+@export_group("Waves")
+## Enemy type for each wave (index 0 = wave 1). Reuses the last entry if the list is short.
+@export var wave_enemies: Array[EnemyData] = []
+@export var wave_length: float = 60.0
+@export var max_waves: int = 10
+
+@export_group("Spawning")
+@export var max_enemies: int = 300
+## How far outside the screen edge enemies spawn
+@export var spawn_margin: float = 100.0
+## Enemies from earlier waves further than this from the player are removed
+@export var despawn_distance: float = 2500.0
+
+@onready var player: Player = $Player
+@onready var camera: Camera2D = $Player/Camera2D
+@onready var enemies: Node2D = $Enemies
+
+var wave: int = 0
+var time_elapsed: float = 0.0
+var wave_time: float = 0.0
+var spawn_timer: float = 0.0
+var despawn_timer: float = 0.0
+var finished: bool = false
+
+func _ready() -> void:
+	_start_wave(1)
+
+func _process(delta: float) -> void:
+	if finished or not player.alive:
+		return
+	time_elapsed += delta
+	wave_time += delta
+
+	spawn_timer += delta
+	if spawn_timer >= _get_wave_enemy().spawn_interval:
+		spawn_timer = 0.0
+		_spawn_enemy()
+
+	despawn_timer += delta
+	if despawn_timer >= 1.0:
+		despawn_timer = 0.0
+		_despawn_old_enemies()
+
+	if wave_time >= wave_length:
+		if wave >= max_waves:
+			_finish_game()
+		else:
+			_start_wave(wave + 1)
+
+## Begins the given wave and resets the wave timers
+func _start_wave(number: int) -> void:
+	wave = number
+	wave_time = 0.0
+	spawn_timer = 0.0
+	wave_started.emit(wave)
+
+## Returns the enemy type for the current wave
+func _get_wave_enemy() -> EnemyData:
+	if wave_enemies.is_empty():
+		return STOAT
+	return wave_enemies[min(wave - 1, wave_enemies.size() - 1)]
+
+## Spawns one enemy just off screen around the player
+func _spawn_enemy() -> void:
+	if enemies.get_child_count() >= max_enemies:
+		return
+	var enemy: Enemy = ENEMY.instantiate()
+	enemy.setup(_get_wave_enemy(), wave)
+	enemy.global_position = _get_spawn_position()
+	enemies.add_child(enemy)
+
+## Random point on a circle just outside the camera view
+func _get_spawn_position() -> Vector2:
+	var view_size := get_viewport_rect().size / camera.zoom
+	var radius := view_size.length() / 2.0 + spawn_margin
+	return player.global_position + Vector2.RIGHT.rotated(randf() * TAU) * radius
+
+## Removes enemies from earlier waves that are far away from the player
+func _despawn_old_enemies() -> void:
+	for enemy: Enemy in enemies.get_children():
+		if enemy.wave < wave and enemy.global_position.distance_to(player.global_position) > despawn_distance:
+			enemy.queue_free()
+
+## Called when the final wave ends
+func _finish_game() -> void:
+	finished = true
+	for enemy in enemies.get_children():
+		enemy.queue_free()
+	game_finished.emit()
+	GameManager.to_main_menu() # placeholder until there's a win screen

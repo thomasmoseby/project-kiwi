@@ -3,9 +3,9 @@ class_name Player
 
 const BULLET = preload("res://Scenes/bullet.tscn")
 
-
 @export var current_hp: float = 100.0
 @export var speed: float = 500.0
+@export var damage: float = 50.0
 var alive: bool = true
 
 func _physics_process(delta: float) -> void:
@@ -26,6 +26,7 @@ func _input(event: InputEvent) -> void:
 ## Fires a bullet in the direction of the mouse
 func shoot() -> void:
 	var new_bullet: Bullet = BULLET.instantiate()
+	new_bullet.set_damage(damage)
 	new_bullet.target_pos = (get_global_mouse_position() - global_position).normalized()
 	new_bullet.add_collision_exception_with(self)
 	get_tree().current_scene.add_child(new_bullet)
@@ -33,7 +34,7 @@ func shoot() -> void:
 
 
 ## the player takes the specified number of damager
-func take_damage(damage: float) -> void:
-	current_hp = max(0, current_hp - damage)
+func take_damage(amount: float) -> void:
+	current_hp = max(0, current_hp - amount)
 	if current_hp <= 0:
 		alive = false

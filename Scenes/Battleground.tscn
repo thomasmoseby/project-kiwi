@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dmuwmhrlvdyid" path="res://Scenes/Player.tscn" id="1_8ww3j"]
 [ext_resource type="Texture2D" uid="uid://8up3t2sbmrif" path="res://Assets/Tilesets/Grass-tileset.png" id="1_akcjl"]
+[ext_resource type="Script" uid="uid://c1e6mhi1ufug" path="res://Scripts/battleground.gd" id="1_t4cen"]
 [ext_resource type="PackedScene" uid="uid://ju2i8ni1vpyr" path="res://Scenes/Game_Ui.tscn" id="3_w182v"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_akcjl"]
@@ -111,6 +112,7 @@ tile_size = Vector2i(32, 32)
 sources/0 = SubResource("TileSetAtlasSource_w182v")
 
 [node name="Battleground" type="Node2D" unique_id=1659596730]
+script = ExtResource("1_t4cen")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1343361044]
 texture_filter = 1

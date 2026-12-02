@@ -6,5 +6,9 @@ class_name EnemyData
 @export var damage: float = 5.0
 @export var speed: float = 350.0
 
+@export_group("Spawning")
+## Seconds between spawns while this enemy type's wave is active
+@export var spawn_interval: float = 1.0
+
 @export_group("Visuals")
 @export var sprite: SpriteFrames
