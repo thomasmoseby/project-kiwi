@@ -131,3 +131,5 @@ tile_set = SubResource("TileSet_rh3xb")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=21748588]
 
 [node name="Game_UI" parent="CanvasLayer" unique_id=242200226 instance=ExtResource("3_w182v")]
+
+[node name="Enemies" type="Node2D" parent="." unique_id=1656143214]

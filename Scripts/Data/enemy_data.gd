@@ -1,5 +1,5 @@
 extends Resource
-class_name Enemy
+class_name EnemyData
 
 @export_group("Stats")
 @export var hp: float = 50.0
@@ -7,4 +7,4 @@ class_name Enemy
 @export var speed: float = 350.0
 
 @export_group("Visuals")
-@export var sprite = SpriteFrames
+@export var sprite: SpriteFrames
