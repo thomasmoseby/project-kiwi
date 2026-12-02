@@ -22,6 +22,7 @@ animations = [{
 size = Vector2(134.5, 73)
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1045491873]
+scale = Vector2(1.5, 1.5)
 script = ExtResource("1_m1htj")
 test_data = ExtResource("2_wovta")
 

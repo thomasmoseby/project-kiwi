@@ -1,6 +1,9 @@
 extends CharacterBody2D
 class_name Enemy
 
+signal died(pos: Vector2, exp_amount: float)
+
+
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var hitbox: Area2D = $Hitbox
 @onready var damage_timer: Timer = $DamageTimer
@@ -55,9 +58,11 @@ func _check_damage() -> void:
 ## Enemy take specified amount of damage
 ## Is despawned when hp reaches 0
 func take_damage(amount: float) -> void:
+	if not alive: return
 	current_hp = max(0, current_hp - amount)
 	if current_hp <= 0:
 		alive = false
+		died.emit(global_position, data.exp_drop)
 		queue_free()
 
 ## Checks if the sprite needs to be flipped to face the direction it's moving

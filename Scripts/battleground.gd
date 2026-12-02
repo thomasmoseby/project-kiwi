@@ -6,6 +6,7 @@ signal game_finished
 
 const ENEMY = preload("res://Scenes/Enemy.tscn")
 const STOAT = preload("res://Resources/Stoat.tres")
+const EXP = preload("res://Scenes/Exp_pickup.tscn")
 
 @export_group("Waves")
 ## Enemy type for each wave (index 0 = wave 1). Reuses the last entry if the list is short.
@@ -33,17 +34,21 @@ var despawn_timer: float = 0.0
 var finished: bool = false
 
 func _ready() -> void:
-	wave_started.connect(ui._update_wavelabel)
+	wave_started.connect(ui.update_wavelabel)
+	player.leveled_up.connect(ui.update_levellabel)
 	player.died.connect(_on_player_died)
-	player.health_changed.connect(ui._update_healthbar)
-	ui._update_healthbar(player.current_hp, player.current_max_hp)
+	player.health_changed.connect(ui.update_healthbar)
+	player.exp_changed.connect(ui.update_expbar)
+	ui.update_levellabel(player.current_level)
+	ui.update_healthbar(player.current_hp, player.current_max_hp)
+	ui.update_expbar(player.current_exp, player.get_exp_to_next_level())
 	_start_wave(1)
 
 func _process(delta: float) -> void:
 	if finished or not player.alive:
 		return
 	time_elapsed += delta
-	ui._update_timelabel(time_elapsed)
+	ui.update_timelabel(time_elapsed)
 	wave_time += delta
 
 	spawn_timer += delta
@@ -81,6 +86,7 @@ func _spawn_enemy() -> void:
 		return
 	var enemy: Enemy = ENEMY.instantiate()
 	enemy.setup(_get_wave_enemy(), wave)
+	enemy.died.connect(spawn_exp_pickup)
 	enemy.global_position = _get_spawn_position()
 	enemies.add_child(enemy)
 
@@ -108,3 +114,10 @@ func _finish_game() -> void:
 		enemy.queue_free()
 	game_finished.emit()
 	GameManager.to_game_over()
+
+## Spawns an exp pickup worth the given amount at the given position
+func spawn_exp_pickup(pos: Vector2, amount: float) -> void:
+	var pickup: ExpPickup = EXP.instantiate()
+	pickup.exp_amount = amount
+	pickup.global_position = pos
+	add_child.call_deferred(pickup)

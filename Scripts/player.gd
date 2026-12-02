@@ -3,6 +3,8 @@ class_name Player
 
 signal died
 signal health_changed(new_health: float, max_hp: float)
+signal leveled_up(new_level: int)
+signal exp_changed(current_exp: float, exp_needed: float)
 
 const BULLET = preload("res://Scenes/bullet.tscn")
 
@@ -10,6 +12,15 @@ const BULLET = preload("res://Scenes/bullet.tscn")
 var current_hp: float
 @export var speed: float = 500.0
 @export var damage: float = 50.0
+
+@export_group("Levelling")
+## Exp needed to go from level 1 to 2
+@export var base_exp: float = 10.0
+## How steeply the exp needed grows each level
+@export var exp_growth: float = 1.5
+
+var current_level: int = 1
+var current_exp: float = 0.0
 var alive: bool = true
 
 ## Player starts at full hp
@@ -50,3 +61,16 @@ func take_damage(amount: float) -> void:
 		alive = false
 		died.emit()
 	health_changed.emit(current_hp, current_max_hp)
+
+## Exp needed to go from the current level to the next
+func get_exp_to_next_level() -> float:
+	return base_exp * pow(current_level, exp_growth)
+
+## Adds exp and levels up as many times as the exp allows
+func add_exp(amount: float) -> void:
+	current_exp += amount
+	while current_exp >= get_exp_to_next_level():
+		current_exp -= get_exp_to_next_level()
+		current_level += 1
+		leveled_up.emit(current_level)
+	exp_changed.emit(current_exp, get_exp_to_next_level())

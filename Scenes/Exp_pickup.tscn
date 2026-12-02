@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dc7dp2s3acm25"]
+
+[ext_resource type="Texture2D" uid="uid://d0y2qhrr44ld2" path="res://Assets/Sprites/Pickups/Exp-blue-v1.png" id="1_n74q0"]
+[ext_resource type="Script" uid="uid://baegwyj7ipy5i" path="res://Scripts/exp_pickup.gd" id="1_olwlv"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rh3xb"]
+radius = 7.0
+height = 26.0
+
+[node name="Exp_pickup" type="Area2D" unique_id=798960894]
+texture_filter = 1
+scale = Vector2(2, 2)
+script = ExtResource("1_olwlv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1248350743]
+shape = SubResource("CapsuleShape2D_rh3xb")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=825764355]
+texture = ExtResource("1_n74q0")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
