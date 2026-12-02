@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ju2i8ni1vpyr"]
 
-[ext_resource type="Script" uid="uid://b86emfmlc5iwb" path="res://Scenes/game_ui.gd" id="1_fjhww"]
+[ext_resource type="Script" uid="uid://b86emfmlc5iwb" path="res://Scripts/game_ui.gd" id="1_fjhww"]
 [ext_resource type="Texture2D" uid="uid://deswfb107m1a5" path="res://Assets/UI/Reticle.png" id="1_ru2dq"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eae6q"]
