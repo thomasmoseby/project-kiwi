@@ -6,6 +6,9 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_eae6q"]
 radius = 7.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_rh3xb"]
+radius = 8.062258
+
 [node name="Bullet" type="CharacterBody2D" unique_id=1797824898]
 script = ExtResource("1_oduel")
 
@@ -16,3 +19,10 @@ shape = SubResource("CircleShape2D_eae6q")
 texture_filter = 1
 scale = Vector2(2, 2)
 texture = ExtResource("1_xjght")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=26914658]
+
+[node name="HitboxShape" type="CollisionShape2D" parent="Hitbox" unique_id=1024404148]
+shape = SubResource("CircleShape2D_rh3xb")
+
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]

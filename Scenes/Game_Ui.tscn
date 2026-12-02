@@ -1,7 +1,19 @@
 [gd_scene format=3 uid="uid://ju2i8ni1vpyr"]
 
+[ext_resource type="Script" uid="uid://b86emfmlc5iwb" path="res://Scenes/game_ui.gd" id="1_fjhww"]
 [ext_resource type="Texture2D" uid="uid://deswfb107m1a5" path="res://Assets/UI/Reticle.png" id="1_ru2dq"]
-[ext_resource type="Script" uid="uid://bbv403xv1i7pf" path="res://Scripts/reticle.gd" id="2_bs6ei"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eae6q"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rh3xb"]
+bg_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6q4g5"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_od1pj"]
+bg_color = Color(0, 0, 0.99607843, 1)
 
 [node name="Game_UI" type="Control" unique_id=242200226]
 layout_mode = 3
@@ -10,7 +22,65 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_fjhww")
 
 [node name="Reticle" type="Sprite2D" parent="." unique_id=2048697535]
+texture_filter = 1
+position = Vector2(712, 357)
 texture = ExtResource("1_ru2dq")
-script = ExtResource("2_bs6ei")
+
+[node name="WaveLabel" type="Label" parent="." unique_id=499997406]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "WAVE: 0"
+
+[node name="TimeLabel" type="Label" parent="." unique_id=1518043374]
+layout_mode = 0
+offset_left = 213.0
+offset_right = 610.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "Time Elapsed: 00:00"
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=820646795]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -304.0
+offset_top = 28.0
+offset_right = 305.0
+offset_bottom = 68.0
+grow_horizontal = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_eae6q")
+theme_override_styles/fill = SubResource("StyleBoxFlat_rh3xb")
+value = 50.0
+show_percentage = false
+
+[node name="LevelLabel" type="Label" parent="." unique_id=2027530186]
+layout_mode = 0
+offset_left = 1343.0
+offset_right = 1508.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "LEVEL: 0"
+
+[node name="ExpBar" type="ProgressBar" parent="." unique_id=2090049261]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -327.0
+offset_top = 21.0
+offset_right = -19.0
+offset_bottom = 60.0
+grow_horizontal = 0
+theme_override_styles/background = SubResource("StyleBoxFlat_6q4g5")
+theme_override_styles/fill = SubResource("StyleBoxFlat_od1pj")
+value = 50.0
+show_percentage = false
