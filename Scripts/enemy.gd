@@ -41,6 +41,7 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 	if damage_timer.is_stopped():
 		_check_damage()
+	_flip_sprite()
 
 ## Damages the player if they are inside the hitbox, then starts the cooldown
 func _check_damage() -> void:
@@ -58,3 +59,12 @@ func take_damage(amount: float) -> void:
 	if current_hp <= 0:
 		alive = false
 		queue_free()
+
+## Checks if the sprite needs to be flipped to face the direction it's moving
+func _flip_sprite() -> void:
+	var direction := velocity.normalized()
+	if direction.x > 0:
+		animated_sprite_2d.flip_h = true
+	elif direction.x < 0:
+		animated_sprite_2d.flip_h = false
+	
