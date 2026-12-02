@@ -2,6 +2,7 @@
 extends Node
 
 const MAIN_MENU := "res://Scenes/main_menu.tscn"
+const GAME_OVER := "res://Scenes/Game_Over.tscn"
 const BATTLEGROUND := "res://Scenes/Battleground.tscn"
 
 var game_active: bool = false
@@ -15,6 +16,10 @@ func start_game() -> void:
 ## Changes the scene to the Main Menu
 func to_main_menu() -> void:
 	_goto_scene(MAIN_MENU)
+	game_active = false
+
+func to_game_over() -> void:
+	_goto_scene(GAME_OVER)
 	game_active = false
 
 ## Takes file path of scene checks if valid, then changes to that scene

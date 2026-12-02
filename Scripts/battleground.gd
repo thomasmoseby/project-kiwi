@@ -23,6 +23,7 @@ const STOAT = preload("res://Resources/Stoat.tres")
 @onready var player: Player = $Player
 @onready var camera: Camera2D = $Player/Camera2D
 @onready var enemies: Node2D = $Enemies
+@onready var ui: Ui = $CanvasLayer/Game_UI
 
 var wave: int = 0
 var time_elapsed: float = 0.0
@@ -32,12 +33,15 @@ var despawn_timer: float = 0.0
 var finished: bool = false
 
 func _ready() -> void:
+	wave_started.connect(ui._update_wavelabel)
+	player.died.connect(_on_player_died)
 	_start_wave(1)
 
 func _process(delta: float) -> void:
 	if finished or not player.alive:
 		return
 	time_elapsed += delta
+	ui._update_timelabel(time_elapsed)
 	wave_time += delta
 
 	spawn_timer += delta
@@ -90,10 +94,15 @@ func _despawn_old_enemies() -> void:
 		if enemy.wave < wave and enemy.global_position.distance_to(player.global_position) > despawn_distance:
 			enemy.queue_free()
 
+## Called when the player's hp reaches 0
+func _on_player_died() -> void:
+	finished = true
+	GameManager.to_game_over()
+
 ## Called when the final wave ends
 func _finish_game() -> void:
 	finished = true
 	for enemy in enemies.get_children():
 		enemy.queue_free()
 	game_finished.emit()
-	GameManager.to_main_menu() # placeholder until there's a win screen
+	GameManager.to_game_over()
