@@ -7,12 +7,11 @@ class_name Ui
 @onready var reticle: Sprite2D = $Reticle
 @onready var level_label: Label = $LevelLabel
 @onready var exp_bar: ProgressBar = $ExpBar
-
-
+@onready var upgrade_select: UpgradeSelect = $UpgradeSelect
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
+	upgrade_select.hide()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -36,3 +35,11 @@ func update_healthbar(new_health: float, max_hp: float) -> void:
 func update_expbar(new_exp: float, max_exp: float) -> void:
 	exp_bar.max_value = max_exp
 	exp_bar.value = new_exp
+
+func show_upgrade_options(options: Array[UpgradeData]) -> void:
+	upgrade_select.upgrade_options = options
+	upgrade_select.setup_options()
+	upgrade_select.show()
+
+func hide_upgrade_options() -> void:
+	upgrade_select.hide()

@@ -5,6 +5,7 @@ signal died
 signal health_changed(new_health: float, max_hp: float)
 signal leveled_up(new_level: int)
 signal exp_changed(current_exp: float, exp_needed: float)
+signal bullet_shot(bullet: Bullet)
 
 const BULLET = preload("res://Scenes/bullet.tscn")
 
@@ -79,9 +80,7 @@ func shoot() -> void:
 	new_bullet.set_damage(damage * damage_multiplier)
 	new_bullet.target_pos = (get_global_mouse_position() - global_position).normalized()
 	new_bullet.add_collision_exception_with(self)
-	get_tree().current_scene.add_child(new_bullet)
-	new_bullet.global_position = global_position
-
+	bullet_shot.emit(new_bullet)
 
 ## the player takes the specified number of damage
 ## emits died once when hp reaches 0
@@ -106,15 +105,22 @@ func add_exp(amount: float) -> void:
 		leveled_up.emit(current_level)
 	exp_changed.emit(current_exp, get_exp_to_next_level())
 
+## Returns the player's copy of an upgrade by name, or null if they don't have it
+func get_upgrade(upgrade_name: String) -> UpgradeData:
+	for owned in upgrades:
+		if owned.name == upgrade_name:
+			return owned
+	return null
+
 ## Gives the player an upgrade, or raises its tier if they already have it.
 ## Only applies the effect if the upgrade was added or went up a tier.
 func add_upgrade(upgrade: UpgradeData) -> void:
-	for owned in upgrades:
-		if owned.name == upgrade.name:
-			if not owned.is_max_tier():
-				owned.increase_tier()
-				owned.apply_effect(self)
-			return
+	var owned: UpgradeData = get_upgrade(upgrade.name)
+	if owned:
+		if not owned.is_max_tier():
+			owned.increase_tier()
+			owned.apply_effect(self)
+		return
 	var new_upgrade: UpgradeData = upgrade.duplicate()
 	upgrades.append(new_upgrade)
 	new_upgrade.apply_effect(self)

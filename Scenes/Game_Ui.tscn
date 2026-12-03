@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b86emfmlc5iwb" path="res://Scripts/game_ui.gd" id="1_fjhww"]
 [ext_resource type="Texture2D" uid="uid://deswfb107m1a5" path="res://Assets/UI/Reticle.png" id="1_ru2dq"]
+[ext_resource type="PackedScene" uid="uid://1t67wbexps82" path="res://Scenes/upgrade_select.tscn" id="3_fjhww"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eae6q"]
 bg_color = Color(0, 0, 0, 1)
@@ -25,6 +26,7 @@ grow_vertical = 2
 script = ExtResource("1_fjhww")
 
 [node name="Reticle" type="Sprite2D" parent="." unique_id=2048697535]
+z_index = 1
 texture_filter = 1
 position = Vector2(712, 357)
 texture = ExtResource("1_ru2dq")
@@ -84,3 +86,6 @@ theme_override_styles/background = SubResource("StyleBoxFlat_6q4g5")
 theme_override_styles/fill = SubResource("StyleBoxFlat_od1pj")
 value = 50.0
 show_percentage = false
+
+[node name="UpgradeSelect" parent="." unique_id=1493671435 instance=ExtResource("3_fjhww")]
+layout_mode = 1

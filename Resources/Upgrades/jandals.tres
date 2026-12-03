@@ -6,7 +6,7 @@
 
 [resource]
 script = ExtResource("1_u8b0x")
-name = "Jandals"
+name = "Speed Up"
 description = "Placeholder"
 icon = SubResource("PlaceholderTexture2D_fvm4l")
 metadata/_custom_type_script = "uid://cs5cvql8ac0i2"

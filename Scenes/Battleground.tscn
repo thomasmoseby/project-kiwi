@@ -112,6 +112,7 @@ tile_size = Vector2i(32, 32)
 sources/0 = SubResource("TileSetAtlasSource_w182v")
 
 [node name="Battleground" type="Node2D" unique_id=1659596730]
+process_mode = 3
 script = ExtResource("1_t4cen")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1343361044]
@@ -127,15 +128,22 @@ tile_map_data = PackedByteArray("AADw//n/AAAJAAEAAADw//r/AAAJAAIAAADw//v/AAAJAAM
 tile_set = SubResource("TileSet_rh3xb")
 
 [node name="Player" parent="." unique_id=26889138 instance=ExtResource("1_8ww3j")]
+process_mode = 1
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1659472295]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=21748588]
+process_mode = 3
 
 [node name="Game_UI" parent="CanvasLayer" unique_id=242200226 instance=ExtResource("3_w182v")]
 
-[node name="Enemies" type="Node2D" parent="." unique_id=1656143214]
+[node name="Bullets" type="Node2D" parent="." unique_id=1234194466]
+process_mode = 1
 
 [node name="Pickups" type="Node2D" parent="." unique_id=1863613180]
+process_mode = 1
 
 [node name="Exp" type="Node2D" parent="Pickups" unique_id=1516046786]
+
+[node name="Enemies" type="Node2D" parent="." unique_id=1656143214]
+process_mode = 1
