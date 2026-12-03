@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bew7g4vkp1ul2"]
 
 [ext_resource type="Script" uid="uid://bklyawln5aaqi" path="res://Scripts/main_menu.gd" id="1_28flt"]
+[ext_resource type="PackedScene" uid="uid://c0jvdrsjvpc0w" path="res://Scenes/Settings_Menu.tscn" id="2_48xlc"]
 
 [node name="MainMenu" type="Control" unique_id=865141161]
 layout_mode = 3
@@ -52,10 +53,20 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 64
 text = "Start"
 
+[node name="SettingsButton" type="Button" parent="VBoxContainer" unique_id=293801148]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Settings"
+
 [node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=1721700757]
 layout_mode = 2
 theme_override_font_sizes/font_size = 64
 text = "Quit"
 
+[node name="SettingsMenu" parent="." unique_id=1151973046 instance=ExtResource("2_48xlc")]
+visible = false
+layout_mode = 1
+
 [connection signal="pressed" from="VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

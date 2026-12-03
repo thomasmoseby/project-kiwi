@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Jandals" format=3 uid="uid://pysuurmpj26l"]
+
+[ext_resource type="Script" uid="uid://cs5cvql8ac0i2" path="res://Scripts/Data/Upgrades/jandals_speed.gd" id="1_u8b0x"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_fvm4l"]
+
+[resource]
+script = ExtResource("1_u8b0x")
+name = "Speed Up"
+description = "Placeholder"
+icon = SubResource("PlaceholderTexture2D_fvm4l")
+metadata/_custom_type_script = "uid://cs5cvql8ac0i2"

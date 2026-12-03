@@ -4,6 +4,7 @@ extends Node
 const MAIN_MENU := "res://Scenes/main_menu.tscn"
 const GAME_OVER := "res://Scenes/Game_Over.tscn"
 const BATTLEGROUND := "res://Scenes/Battleground.tscn"
+const KIWI := preload("res://Resources/Characters/Kiwi.tres")
 
 var game_active: bool = false
 
@@ -13,10 +14,13 @@ func _process(delta: float) -> void:
 	else:
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
-## Starts the game goes to the battleground scene
-## sets the game to active
+## Starts the game: builds the battleground, sets up the player
+## with the chosen character, then switches to it and sets the game to active
 func start_game() -> void:
-	_goto_scene(BATTLEGROUND)
+	var battleground: Node = load(BATTLEGROUND).instantiate()
+	var player: Player = battleground.get_node("Player")
+	player.setup(KIWI)
+	get_tree().change_scene_to_node.call_deferred(battleground)
 	game_active = true
 
 ## Changes the scene to the Main Menu

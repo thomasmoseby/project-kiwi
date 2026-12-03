@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://c0jvdrsjvpc0w"]
+
+[ext_resource type="Script" uid="uid://dk77v7emwxk0o" path="res://Scripts/settings_menu.gd" id="1_8rnaw"]
+
+[node name="SettingsMenu" type="Control" unique_id=1151973046]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8rnaw")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=364347020]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1688931057]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -579.5
+offset_top = -166.0
+offset_right = 579.5
+offset_bottom = 166.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MasterLabel" type="Label" parent="VBoxContainer" unique_id=891067990]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "Master Volume"
+
+[node name="MasterSlider" type="HSlider" parent="VBoxContainer" unique_id=1448139533]
+layout_mode = 2
+
+[node name="MusicLabel" type="Label" parent="VBoxContainer" unique_id=1234629262]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "Music Volume"
+
+[node name="MusicSlider" type="HSlider" parent="VBoxContainer" unique_id=1885702468]
+layout_mode = 2
+
+[node name="SFXLabel" type="Label" parent="VBoxContainer" unique_id=182841976]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "SFX Volume"
+
+[node name="SFXSlider" type="HSlider" parent="VBoxContainer" unique_id=638693593]
+layout_mode = 2
+
+[node name="FullscreenCheck" type="CheckBox" parent="VBoxContainer" unique_id=1008146137]
+layout_mode = 2
+text = "Fullscreen"
+
+[node name="BackButton" type="Button" parent="VBoxContainer" unique_id=2136268759]
+layout_mode = 2
+text = "Back"
+
+[connection signal="value_changed" from="VBoxContainer/MasterSlider" to="." method="_on_master_slider_value_changed"]
+[connection signal="value_changed" from="VBoxContainer/MusicSlider" to="." method="_on_music_slider_value_changed"]
+[connection signal="value_changed" from="VBoxContainer/SFXSlider" to="." method="_on_sfx_slider_value_changed"]
+[connection signal="toggled" from="VBoxContainer/FullscreenCheck" to="." method="_on_fullscreen_check_toggled"]
+[connection signal="pressed" from="VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]

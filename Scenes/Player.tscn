@@ -1,22 +1,6 @@
 [gd_scene format=3 uid="uid://dmuwmhrlvdyid"]
 
 [ext_resource type="Script" uid="uid://ct3e461qcusbo" path="res://Scripts/player.gd" id="1_kyqiw"]
-[ext_resource type="Texture2D" uid="uid://c5vyaaphy6mhh" path="res://Assets/Sprites/Kiwi/Kiwi-v1.png" id="2_kyqiw"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_gntrk"]
-atlas = ExtResource("2_kyqiw")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_eae6q"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_gntrk")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rh3xb"]
 radius = 37.054016
@@ -27,7 +11,6 @@ script = ExtResource("1_kyqiw")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=488640902]
 texture_filter = 1
 scale = Vector2(3, 3)
-sprite_frames = SubResource("SpriteFrames_eae6q")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1729109255]
 position = Vector2(1, -2)
