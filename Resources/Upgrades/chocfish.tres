@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ChocFish" format=3 uid="uid://ggpstg3o7pdl"]
+
+[ext_resource type="Script" uid="uid://c4wirpe0osq8u" path="res://Scripts/Data/Upgrades/chocfish_damage.gd" id="1_h0bfh"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_1dyqo"]
+
+[resource]
+script = ExtResource("1_h0bfh")
+name = "Choclate Fish"
+description = "PlaceHolder"
+icon = SubResource("PlaceholderTexture2D_1dyqo")
+metadata/_custom_type_script = "uid://c4wirpe0osq8u"
