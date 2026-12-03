@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://cirbn1klg2ucl"]
+
+[ext_resource type="Script" uid="uid://1mrjc5a321ck" path="res://Scripts/Data/character_data.gd" id="1_char"]
+[ext_resource type="Texture2D" uid="uid://c5vyaaphy6mhh" path="res://Assets/Sprites/Kiwi/Kiwi-v1.png" id="2_kiwi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kiwi"]
+atlas = ExtResource("2_kiwi")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kiwi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kiwi")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[resource]
+script = ExtResource("1_char")
+name = "Kiwi"
+fire_rate = 4.0
+sprite = SubResource("SpriteFrames_kiwi")
