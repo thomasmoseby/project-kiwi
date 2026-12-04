@@ -19,7 +19,4 @@ shape = SubResource("CapsuleShape2D_rh3xb")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=825764355]
 texture = ExtResource("1_n74q0")
 
-[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1219116536]
-rect = Rect2(-7, -13, 14, 26)
-
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

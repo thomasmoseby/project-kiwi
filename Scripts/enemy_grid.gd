@@ -7,8 +7,10 @@ class_name EnemyGrid
 ##  1. every enemy's position is read once and moved by its velocity
 ##  2. enemy indices are put into grid cells
 ##  3. overlapping pairs are pushed apart, faster enemies pushing slower ones aside
-##  4. enemies overlapping the player are pushed out of the player's way
+##  4. enemies overlapping the player are pushed out of the player's way,
+##     and enemies close enough to the player get to hit them
 ##  5. each enemy's final position is written back once
+## Positions are local to this node, so it can sit anywhere in the scene
 
 ## Neighbour cells checked from each cell. Half of the surrounding 8,
 ## so every pair of neighbouring cells is checked exactly once
@@ -18,12 +20,16 @@ const FORWARD_CELLS: Array[Vector2i] = [Vector2i(1, 0), Vector2i(-1, 1), Vector2
 @export var enemy_radius: float = 30.0
 ## Radius of the player's body. Enemies are pushed out of this
 @export var player_radius: float = 37.0
+## How far past touching the player an enemy can still hit them
+@export var damage_reach: float = 12.0
 ## Collision passes per frame. More passes means less overlap in dense crowds, but costs more
 @export_range(1, 4) var collision_passes: int = 1
 
 var player: Player
 ## Cell -> Array of enemy indices in that cell
 var _grid: Dictionary = {}
+## Reused every cell in _solve_pairs so no new array is made each time
+var _candidates: Array = []
 var _cell_size: float = 1.0
 ## Per-enemy working data, indexed the same as get_children()
 var _positions := PackedVector2Array()
@@ -38,25 +44,25 @@ func _physics_process(delta: float) -> void:
 	if count == 0:
 		return
 	_cell_size = enemy_radius * 2.0
-	var player_pos := player.global_position
+	var player_pos := to_local(player.global_position)
 
 	# Read each position once and move each enemy by its velocity
 	_positions.resize(count)
 	_speeds.resize(count)
 	for i in count:
 		var enemy: Enemy = list[i]
-		var pos := enemy.global_position
+		var pos := enemy.position
 		_positions[i] = pos + enemy.get_move_velocity(pos, player_pos, delta) * delta
 		_speeds[i] = enemy.current_speed
 
 	for pass_index in collision_passes:
 		_build_grid(count)
 		_solve_pairs()
-	_push_out_of_player(count, player_pos)
+	_resolve_player(list, count, player_pos)
 
 	# Write each position back once
 	for i in count:
-		(list[i] as Node2D).global_position = _positions[i]
+		(list[i] as Node2D).position = _positions[i]
 
 ## Puts every enemy index into the bucket for its cell
 func _build_grid(count: int) -> void:
@@ -77,17 +83,18 @@ func _solve_pairs() -> void:
 	for cell: Vector2i in _grid:
 		var bucket: Array = _grid[cell]
 		# This cell's enemies first, then the forward neighbours' enemies
-		var candidates: Array = bucket.duplicate()
+		_candidates.clear()
+		_candidates.append_array(bucket)
 		for cell_offset in FORWARD_CELLS:
 			var other_bucket = _grid.get(cell + cell_offset)
 			if other_bucket != null:
-				candidates.append_array(other_bucket)
-		var total := candidates.size()
+				_candidates.append_array(other_bucket)
+		var total := _candidates.size()
 		# Pair each of this cell's enemies with everything after it in the list
 		for a in bucket.size():
-			var i: int = candidates[a]
+			var i: int = _candidates[a]
 			for b in range(a + 1, total):
-				var j: int = candidates[b]
+				var j: int = _candidates[b]
 				var offset := _positions[i] - _positions[j]
 				var dist_sq := offset.length_squared()
 				if dist_sq >= min_dist_sq:
@@ -100,13 +107,19 @@ func _solve_pairs() -> void:
 				_positions[i] += direction * overlap * share_i
 				_positions[j] -= direction * overlap * (1.0 - share_i)
 
-## Moves any enemy overlapping the player to the player's edge. The player is never moved
-func _push_out_of_player(count: int, player_pos: Vector2) -> void:
+## Moves any enemy overlapping the player to the player's edge (the player is never moved),
+## and lets any enemy within damage_reach of touching the player hit them
+func _resolve_player(list: Array[Node], count: int, player_pos: Vector2) -> void:
 	var min_dist := player_radius + enemy_radius
 	var min_dist_sq := min_dist * min_dist
+	var hit_dist := min_dist + damage_reach
+	var hit_dist_sq := hit_dist * hit_dist
 	for i in count:
 		var offset := _positions[i] - player_pos
 		var dist_sq := offset.length_squared()
+		if dist_sq >= hit_dist_sq:
+			continue
+		(list[i] as Enemy).touch_player()
 		if dist_sq >= min_dist_sq:
 			continue
 		var direction := offset / sqrt(dist_sq) if dist_sq > 0.0 else Vector2.RIGHT.rotated(randf() * TAU)

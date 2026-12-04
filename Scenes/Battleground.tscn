@@ -115,7 +115,7 @@ sources/0 = SubResource("TileSetAtlasSource_w182v")
 [node name="Battleground" type="Node2D" unique_id=1659596730]
 process_mode = 3
 script = ExtResource("1_t4cen")
-max_enemies = 400
+max_enemies = 500
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1343361044]
 texture_filter = 1
@@ -152,4 +152,3 @@ process_mode = 1
 y_sort_enabled = true
 script = ExtResource("4_egrid")
 enemy_radius = 25.0
-collision_passes = 2

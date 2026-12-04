@@ -79,7 +79,6 @@ func shoot() -> void:
 	var new_bullet: Bullet = BULLET.instantiate()
 	new_bullet.set_damage(damage * damage_multiplier)
 	new_bullet.target_pos = (get_global_mouse_position() - global_position).normalized()
-	new_bullet.add_collision_exception_with(self)
 	bullet_shot.emit(new_bullet)
 
 ## the player takes the specified number of damage
