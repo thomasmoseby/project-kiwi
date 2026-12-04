@@ -1,13 +1,17 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://dvg24ycb4fabj"]
 
 [ext_resource type="Script" uid="uid://b32egnfjn8lyk" path="res://Scripts/Data/enemy_data.gd" id="1_17uy7"]
-[ext_resource type="Texture2D" uid="uid://dv5uy6e02ng8f" path="res://Assets/Sprites/Enemies/Stoat-v1.png" id="2_dxjrj"]
+[ext_resource type="Texture2D" uid="uid://dsdt3h2khi660" path="res://Assets/Placeholders/Placeholder-circle-red.png" id="2_dxjrj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7pep7"]
+atlas = ExtResource("2_dxjrj")
+region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_dxjrj"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_dxjrj")
+"texture": SubResource("AtlasTexture_7pep7")
 }],
 "loop": 1,
 "name": &"default",
@@ -16,7 +20,7 @@ animations = [{
 
 [resource]
 script = ExtResource("1_17uy7")
-speed = 200.0
+speed = 50.0
 spawn_interval = 0.1
 sprite = SubResource("SpriteFrames_dxjrj")
 metadata/_custom_type_script = "uid://b32egnfjn8lyk"

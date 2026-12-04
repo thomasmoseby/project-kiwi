@@ -9,6 +9,8 @@ signal died(pos: Vector2, exp_amount: float)
 @onready var damage_timer: Timer = $DamageTimer
 
 @export var test_data: EnemyData
+## How quickly knockback fades, in pixels per second per second
+@export var knockback_recovery: float = 2000.0
 var data: EnemyData
 var player: Player
 
@@ -17,8 +19,8 @@ var current_speed
 var current_damage
 var alive = true
 var wave: int = 0
-## Push away from nearby enemies, set by the EnemyGrid each physics frame
-var separation: Vector2 = Vector2.ZERO
+## Knockback velocity from bullet hits, fades out over time
+var knockback: Vector2 = Vector2.ZERO
 
 ## Called by the spawner before the enemy is added to the scene
 func setup(enemy_data: EnemyData, wave_number: int) -> void:
@@ -37,17 +39,23 @@ func _ready() -> void:
 	player = get_tree().current_scene.get_node("Player")
 	damage_timer.timeout.connect(_check_damage)
 
-## The Enemy moves towards the position of the player
+## Movement is done by the EnemyGrid, which calls get_move_velocity()
 func _physics_process(_delta: float) -> void:
-	if player and player.alive and alive:
-		var direction := global_position.direction_to(player.global_position)
-		velocity = (direction + separation).limit_length(1.0) * current_speed
-	else:
-		velocity = Vector2.ZERO
-	move_and_slide()
 	if damage_timer.is_stopped():
 		_check_damage()
 	_flip_sprite()
+
+## Velocity this enemy wants this frame: towards the player, plus knockback.
+## Strong knockback overrides the chase, which fades back in as it weakens.
+## Called by the EnemyGrid, which moves the enemy
+func get_move_velocity(pos: Vector2, player_pos: Vector2, delta: float) -> Vector2:
+	knockback = knockback.move_toward(Vector2.ZERO, knockback_recovery * delta)
+	if player and player.alive and alive:
+		var chase_weight := 1.0 - clampf(knockback.length() / maxf(current_speed, 1.0), 0.0, 1.0)
+		velocity = pos.direction_to(player_pos) * current_speed * chase_weight + knockback
+	else:
+		velocity = knockback
+	return velocity
 
 ## Damages the player if they are inside the hitbox, then starts the cooldown
 func _check_damage() -> void:
@@ -60,8 +68,9 @@ func _check_damage() -> void:
 
 ## Enemy take specified amount of damage
 ## Is despawned when hp reaches 0
-func take_damage(amount: float) -> void:
+func take_damage(amount: float, hit_knockback: Vector2 = Vector2.ZERO) -> void:
 	if not alive: return
+	knockback += hit_knockback
 	current_hp = max(0, current_hp - amount)
 	if current_hp <= 0:
 		alive = false
