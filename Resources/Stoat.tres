@@ -16,5 +16,7 @@ animations = [{
 
 [resource]
 script = ExtResource("1_17uy7")
+speed = 200.0
+spawn_interval = 0.1
 sprite = SubResource("SpriteFrames_dxjrj")
 metadata/_custom_type_script = "uid://b32egnfjn8lyk"

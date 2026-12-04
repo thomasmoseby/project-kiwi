@@ -4,9 +4,6 @@
 [ext_resource type="Resource" uid="uid://dvg24ycb4fabj" path="res://Resources/Stoat.tres" id="2_wovta"]
 [ext_resource type="Texture2D" uid="uid://dv5uy6e02ng8f" path="res://Assets/Sprites/Enemies/Stoat-v1.png" id="3_xeo28"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_oduel"]
-size = Vector2(119, 63)
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_eae6q"]
 animations = [{
 "frames": [{
@@ -18,30 +15,45 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ycag2"]
-size = Vector2(134.5, 73)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oduel"]
+size = Vector2(14, 29)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eae6q"]
+size = Vector2(43, 19)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_eae6q"]
+radius = 21.0
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1045491873]
-scale = Vector2(1.5, 1.5)
+scale = Vector2(2, 2)
+collision_layer = 2
 script = ExtResource("1_m1htj")
 test_data = ExtResource("2_wovta")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1263596416]
-position = Vector2(1.5, 0.5)
-shape = SubResource("RectangleShape2D_oduel")
-
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2085667969]
 texture_filter = 1
-scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_eae6q")
 autoplay = "default"
 
-[node name="Hitbox" type="Area2D" parent="." unique_id=1089538235]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1263596416]
+position = Vector2(-21, 0.5)
+shape = SubResource("RectangleShape2D_oduel")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=826954992]
-position = Vector2(3, 0.5)
-shape = SubResource("RectangleShape2D_ycag2")
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=749458632]
+position = Vector2(7.5, 5.5)
+shape = SubResource("RectangleShape2D_eae6q")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1089538235]
+collision_layer = 0
+
+[node name="HitboxCollision" type="CollisionShape2D" parent="Hitbox" unique_id=826954992]
+position = Vector2(-16, 0.5)
+shape = SubResource("CircleShape2D_eae6q")
 
 [node name="DamageTimer" type="Timer" parent="." unique_id=864571789]
 wait_time = 0.5
 one_shot = true
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=159062151]
+position = Vector2(29.5, 16.5)
+rect = Rect2(-57.5, -30.666668, 57, 29.166668)

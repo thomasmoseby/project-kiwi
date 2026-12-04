@@ -17,6 +17,8 @@ var current_speed
 var current_damage
 var alive = true
 var wave: int = 0
+## Push away from nearby enemies, set by the EnemyGrid each physics frame
+var separation: Vector2 = Vector2.ZERO
 
 ## Called by the spawner before the enemy is added to the scene
 func setup(enemy_data: EnemyData, wave_number: int) -> void:
@@ -38,7 +40,8 @@ func _ready() -> void:
 ## The Enemy moves towards the position of the player
 func _physics_process(_delta: float) -> void:
 	if player and player.alive and alive:
-		velocity = global_position.direction_to(player.global_position) * current_speed
+		var direction := global_position.direction_to(player.global_position)
+		velocity = (direction + separation).limit_length(1.0) * current_speed
 	else:
 		velocity = Vector2.ZERO
 	move_and_slide()

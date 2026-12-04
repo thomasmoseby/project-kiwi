@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://8up3t2sbmrif" path="res://Assets/Tilesets/Grass-tileset.png" id="1_akcjl"]
 [ext_resource type="Script" uid="uid://c1e6mhi1ufug" path="res://Scripts/battleground.gd" id="1_t4cen"]
 [ext_resource type="PackedScene" uid="uid://ju2i8ni1vpyr" path="res://Scenes/Game_Ui.tscn" id="3_w182v"]
+[ext_resource type="Script" uid="uid://bvhrkklygnf51" path="res://Scripts/enemy_grid.gd" id="4_egrid"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_akcjl"]
 texture = ExtResource("1_akcjl")
@@ -147,3 +148,10 @@ process_mode = 1
 
 [node name="Enemies" type="Node2D" parent="." unique_id=1656143214]
 process_mode = 1
+y_sort_enabled = true
+script = ExtResource("4_egrid")
+separation_radius = 100.0
+separation_strength = 1.0
+use_hard_collision = false
+collision_radius = 100.0
+collision_passes = 2

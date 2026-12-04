@@ -21,5 +21,6 @@ animations = [{
 [resource]
 script = ExtResource("1_char")
 name = "Kiwi"
+max_hp = 9.223372e+18
 fire_rate = 4.0
 sprite = SubResource("SpriteFrames_kiwi")
