@@ -2,46 +2,37 @@
 
 [ext_resource type="Script" uid="uid://csjh4ayq1mhtg" path="res://Scripts/enemy.gd" id="1_m1htj"]
 [ext_resource type="Resource" uid="uid://dvg24ycb4fabj" path="res://Resources/Stoat.tres" id="2_wovta"]
-[ext_resource type="Texture2D" uid="uid://dv5uy6e02ng8f" path="res://Assets/Sprites/Enemies/Stoat-v1.png" id="3_xeo28"]
+[ext_resource type="Texture2D" uid="uid://dsdt3h2khi660" path="res://Assets/Placeholders/Placeholder-circle-red.png" id="3_xeo28"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_oduel"]
-size = Vector2(119, 63)
+[sub_resource type="AtlasTexture" id="AtlasTexture_kpr8r"]
+atlas = ExtResource("3_xeo28")
+region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_eae6q"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("3_xeo28")
+"texture": SubResource("AtlasTexture_kpr8r")
 }],
 "loop": 1,
 "name": &"default",
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ycag2"]
-size = Vector2(134.5, 73)
+[sub_resource type="CircleShape2D" id="CircleShape2D_jotha"]
+radius = 16.507574
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1045491873]
-scale = Vector2(1.5, 1.5)
+scale = Vector2(2, 2)
+collision_layer = 2
+collision_mask = 0
 script = ExtResource("1_m1htj")
 test_data = ExtResource("2_wovta")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1263596416]
-position = Vector2(1.5, 0.5)
-shape = SubResource("RectangleShape2D_oduel")
-
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2085667969]
 texture_filter = 1
-scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_eae6q")
 autoplay = "default"
 
-[node name="Hitbox" type="Area2D" parent="." unique_id=1089538235]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=826954992]
-position = Vector2(3, 0.5)
-shape = SubResource("RectangleShape2D_ycag2")
-
-[node name="DamageTimer" type="Timer" parent="." unique_id=864571789]
-wait_time = 0.5
-one_shot = true
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=749458632]
+shape = SubResource("CircleShape2D_jotha")

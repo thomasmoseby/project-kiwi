@@ -35,6 +35,8 @@ const UPGRADES: Array[UpgradeData] = [
 
 var wave: int = 0
 var time_elapsed: float = 0.0
+## Whole seconds currently shown on the time label
+var shown_seconds: int = -1
 var wave_time: float = 0.0
 var spawn_timer: float = 0.0
 var despawn_timer: float = 0.0
@@ -64,7 +66,10 @@ func _process(delta: float) -> void:
 	if finished or not player.alive or paused:
 		return
 	time_elapsed += delta
-	ui.update_timelabel(time_elapsed)
+	# Only change the label when the shown second changes, as setting its text redoes its layout
+	if int(time_elapsed) != shown_seconds:
+		shown_seconds = int(time_elapsed)
+		ui.update_timelabel(time_elapsed)
 	wave_time += delta
 
 	spawn_timer += delta

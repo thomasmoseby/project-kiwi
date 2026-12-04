@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://8up3t2sbmrif" path="res://Assets/Tilesets/Grass-tileset.png" id="1_akcjl"]
 [ext_resource type="Script" uid="uid://c1e6mhi1ufug" path="res://Scripts/battleground.gd" id="1_t4cen"]
 [ext_resource type="PackedScene" uid="uid://ju2i8ni1vpyr" path="res://Scenes/Game_Ui.tscn" id="3_w182v"]
+[ext_resource type="Script" uid="uid://bvhrkklygnf51" path="res://Scripts/enemy_grid.gd" id="4_egrid"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_akcjl"]
 texture = ExtResource("1_akcjl")
@@ -114,6 +115,7 @@ sources/0 = SubResource("TileSetAtlasSource_w182v")
 [node name="Battleground" type="Node2D" unique_id=1659596730]
 process_mode = 3
 script = ExtResource("1_t4cen")
+max_enemies = 500
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1343361044]
 texture_filter = 1
@@ -147,3 +149,6 @@ process_mode = 1
 
 [node name="Enemies" type="Node2D" parent="." unique_id=1656143214]
 process_mode = 1
+y_sort_enabled = true
+script = ExtResource("4_egrid")
+enemy_radius = 25.0
